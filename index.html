@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konsek Logistik GmbH | Transporthelden seit 2004</title>
+    
+    <!-- TAILWIND CONFIG & STYLES -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                'midnight': '#030712',      
+                'deep': '#1f2937',          
+                'ocean': '#1d4ed8',         
+                'electric': '#3b82f6',      
+                'ice': '#f8fafc',           
+                'neutral': '#64748b',       
+                'cta': '#ef4444', 
+                'gold': '#fbbf24',          
+              },
+              fontFamily: {
+                'sans': ['Inter', 'system-ui', 'sans-serif'],
+              },
+              boxShadow: {
+                  'apple': '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
+                  'apple-hover': '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+              }
+            }
+          }
+        }
+    </script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Video Background */
+        .video-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+        .video-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to right, rgba(3, 7, 18, 0.85), rgba(30, 58, 138, 0.4)); z-index: 0; }
+        
+        /* Navigation Links */
+        .nav-link { position: relative; font-weight: 500; transition: color 0.2s; }
+        .nav-link::after { content: ''; position: absolute; left: 0; bottom: -4px; width: 0; height: 2px; background: #1d4ed8; transition: width 0.3s ease; }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        
+        /* Mobile Menu */
+        #mobileMenu { transform: translateX(100%); transition: transform 0.3s ease-in-out; }
+        #mobileMenu.open { transform: translateX(0); }
+
+        /* LKW Logo Styles & Animation */
+        @keyframes truckDrive { 
+            0% { transform: translateX(0); } 
+            50% { transform: translateX(3px); } 
+            100% { transform: translateX(0); } 
+        }
+        @keyframes wheelSpin { to { transform: rotate(360deg); } }
+        
+        .truck-logo-container { 
+            display: flex; align-items: flex-end; position: relative; height: 30px; width: 45px; margin-right: 8px;
+        }
+        .truck-body { 
+            position: absolute; left: 0; top: 0; font-size: 28px; color: #1d4ed8; z-index: 2; transition: transform 0.3s; 
+        }
+        .truck-wheel { 
+            position: absolute; font-size: 11px; color: #030712; animation: wheelSpin 0.8s linear infinite; z-index: 3; 
+            background: white; border-radius: 50%; height: 11px; width: 11px; display: flex; align-items: center; justify-content: center;
+        }
+        .wheel-back { left: 4px; bottom: 1px; }
+        .wheel-front { left: 21px; bottom: 1px; }
+        
+        .truck-drive:hover .truck-body, 
+        .truck-drive:hover .truck-wheel { 
+            animation-play-state: running; 
+            animation: truckDrive 0.6s ease-in-out infinite alternate;
+        }
+        .truck-drive:hover .truck-wheel {
+             animation: wheelSpin 0.8s linear infinite, truckDrive 0.6s ease-in-out infinite alternate;
+        }
+
+        /* Badge Puls Animation */
+        .badge-animate:hover .badge-inner { animation: badgePulse 1.5s ease-in-out infinite; }
+        @keyframes badgePulse { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.4); } 50% { transform: scale(1.1); box-shadow: 0 0 8px 2px rgba(251, 191, 36, 0.6); } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.4); } }
+        
+        /* Text Gruppe Hover */
+        .text-group-animate:hover { transform: scale(1.03); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1); border-radius: 12px; background-color: rgba(255,255,255,0.5); }
+
+        /* Formular Animationen - Slide Down */
+        .slide-down-enter {
+            max-height: 0;
+            opacity: 0;
+            transform: translateY(-10px);
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .slide-down-active {
+            max-height: 1000px; /* Genug Platz für den Inhalt */
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-ice text-deep">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-6 h-20 flex justify-between items-center">
+            
+            <!-- LOGO GRUPPE -->
+            <a href="index.html" class="flex items-center gap-2 p-2 transition duration-300 text-group-animate">
+                <div class="truck-logo-container truck-drive">
+                    <i class="fas fa-truck truck-body"></i>
+                    <div class="truck-wheel wheel-back"><i class="fas fa-certificate text-[6px] text-gray-400"></i></div>
+                    <div class="truck-wheel wheel-front"><i class="fas fa-certificate text-[6px] text-gray-400"></i></div>
+                </div>
+                
+                <div class="flex flex-col">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xl font-bold tracking-tight text-deep leading-none">KONSEK <span class="text-ocean">LOGISTIK</span></span>
+                        <span class="badge-animate cursor-pointer">
+                            <span class="badge-inner bg-gold/20 text-yellow-700 text-[10px] font-bold px-1.5 py-0.5 rounded border border-yellow-500/30">SEIT 2004</span>
+                        </span>
+                    </div>
+                    <span class="text-[10px] uppercase tracking-widest text-neutral font-semibold">Die Transporthelden</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex items-center gap-8 text-sm">
+                <a href="transport.html" class="nav-link hover:text-ocean">Transport</a>
+                <a href="lagerung.html" class="nav-link hover:text-ocean">Lagerung</a>
+                <a href="standort.html" class="nav-link hover:text-ocean">Standorte</a>
+                <a href="karriere.html" class="nav-link hover:text-ocean">Karriere</a>
+                <a href="kontakt.html" class="nav-link hover:text-ocean">Kontakt</a>
+                <a href="#auftrag" class="bg-deep text-white px-5 py-2.5 rounded-full font-medium hover:bg-ocean transition-colors shadow-apple hover:shadow-apple-hover transform hover:-translate-y-0.5 hover:scale-[1.03]">
+                    Auftrag starten
+                </a>
+            </div>
+
+            <!-- Mobile Button -->
+            <button onclick="toggleMenu()" class="lg:hidden text-2xl text-deep"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenu" class="fixed inset-0 bg-white z-40 pt-24 px-6 flex flex-col gap-6 text-lg font-medium lg:hidden">
+        <button onclick="toggleMenu()" class="absolute top-6 right-6 text-3xl text-deep"><i class="fas fa-times"></i></button>
+        <a href="transport.html" class="border-b pb-2">Transport</a>
+        <a href="lagerung.html" class="border-b pb-2">Lagerung</a>
+        <a href="standort.html" class="border-b pb-2">Standorte</a>
+        <a href="karriere.html" class="border-b pb-2">Karriere</a>
+        <a href="kontakt.html" class="border-b pb-2">Kontakt</a>
+        <a href="impressum.html" class="border-b pb-2">Impressum</a>
+        <a href="#auftrag" onclick="toggleMenu()" class="bg-ocean text-white text-center py-3 rounded-xl mt-4">Transportauftrag</a>
+    </div>
+
+    <!-- HERO SECTION (VIDEO) -->
+    <header class="relative h-screen flex items-center justify-start overflow-hidden">
+        <video autoplay muted loop playsinline class="video-bg">
+            <source src="header-video.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+
+        <div class="container mx-auto px-6 relative z-10 pt-20">
+            <div class="max-w-2xl text-white" data-aos="fade-up">
+                <div class="inline-block px-3 py-1 border border-white/30 rounded-full text-xs font-semibold tracking-wider mb-6 bg-white/10 backdrop-blur-sm">
+                    <i class="fas fa-star text-yellow-400 mr-1"></i> KOMPETENZ SEIT 2004
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-6">
+                    Multimodal.<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-electric to-white">Digital.</span>
+                    Konsequent.
+                </h1>
+                <p class="text-lg md:text-xl text-gray-200 mb-10 font-light max-w-lg">
+                    Seit über 20 Jahren synchronisieren wir Ihre Lieferkette. Container, FTL und Express-Logistik aus einer Hand.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#auftrag" class="bg-cta text-white px-8 py-4 rounded-full font-bold text-center hover:bg-red-600 transition shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                        Jetzt Transport planen
+                    </a>
+                    <a href="transport.html" class="bg-white/10 backdrop-blur-md border border-white/20 text-white px-8 py-4 rounded-full font-bold text-center hover:bg-white hover:text-deep transition">
+                        Leistungen ansehen
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- TRANSPORT AUFTRAG & RECHNER -->
+    <section id="auftrag" class="py-24 bg-white relative">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100">
+                <div class="bg-deep p-8 text-white text-center">
+                    <h2 class="text-3xl font-bold mb-2">Transport anfragen</h2>
+                    <p class="text-gray-300">Wählen Sie Ihren Transporttyp für ein maßgeschneidertes Angebot.</p>
+                </div>
+                
+                <form class="p-8 md:p-12 space-y-8">
+                    <!-- Typ Auswahl -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="type" value="ftl" class="peer sr-only" checked onchange="toggleFormFields()">
+                            <div class="p-4 rounded-xl border-2 border-gray-100 peer-checked:border-ocean peer-checked:bg-blue-50 hover:bg-gray-50 transition text-center h-full flex flex-col items-center justify-center gap-2 text-neutral peer-checked:text-ocean peer-checked:scale-[1.02] shadow-sm">
+                                <i class="fas fa-truck text-2xl mb-1"></i>
+                                <span class="font-bold text-sm">FTL / LKW</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="type" value="container" class="peer sr-only" onchange="toggleFormFields()">
+                            <div class="p-4 rounded-xl border-2 border-gray-100 peer-checked:border-ocean peer-checked:bg-blue-50 hover:bg-gray-50 transition text-center h-full flex flex-col items-center justify-center gap-2 text-neutral peer-checked:text-ocean peer-checked:scale-[1.02] shadow-sm">
+                                <i class="fas fa-ship text-2xl mb-1"></i>
+                                <span class="font-bold text-sm">Container</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="type" value="express" class="peer sr-only" onchange="toggleFormFields()">
+                            <div class="p-4 rounded-xl border-2 border-gray-100 peer-checked:border-ocean peer-checked:bg-blue-50 hover:bg-gray-50 transition text-center h-full flex flex-col items-center justify-center gap-2 text-neutral peer-checked:text-ocean peer-checked:scale-[1.02] shadow-sm">
+                                <i class="fas fa-bolt text-2xl mb-1"></i>
+                                <span class="font-bold text-sm">Express</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- CONTAINER SPEZIFISCHE FELDER (Komplexes System) -->
+                    <div id="container-fields" class="slide-down-enter bg-blue-50/50 border border-blue-100 rounded-2xl p-6 hidden">
+                        <div class="space-y-6">
+                            <h3 class="text-lg font-bold text-deep border-b border-blue-200 pb-2 flex items-center gap-2">
+                                <i class="fas fa-box-open text-ocean"></i> Container Spezifikationen
+                            </h3>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <!-- Verkehrsträger (Steuert Terminals) -->
+                                <div class="space-y-2">
+                                    <label class="text-sm font-semibold text-gray-700 ml-1">1. Verkehrsträger</label>
+                                    <div class="relative">
+                                        <select id="transport-medium" onchange="updateTerminalDropdowns()" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-ocean focus:ring-2 focus:ring-blue-100 outline-none transition bg-white cursor-pointer">
+                                            <option value="see">Seefracht (Hafen-Trucking)</option>
+                                            <option value="bahn">Bahn (Kombinierter Verkehr)</option>
+                                        </select>
+                                        <i class="fas fa-chevron-down absolute right-4 top-4 text-gray-400 text-xs pointer-events-none"></i>
+                                    </div>
+                                </div>
+
+                                <!-- Richtung -->
+                                <div class="space-y-2">
+                                    <label class="text-sm font-semibold text-gray-700 ml-1">2. Richtung</label>
+                                    <div class="relative">
+                                        <select class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-ocean focus:ring-2 focus:ring-blue-100 outline-none transition bg-white cursor-pointer">
+                                            <option>Import (Voll abholen vom Terminal)</option>
+                                            <option>Export (Leercontainer stellen)</option>
+                                        </select>
+                                        <i class="fas fa-chevron-down absolute right-4 top-4 text-gray-400 text-xs pointer-events-none"></i>
+                                    </div>
+                                </div>
+
+                                <!-- Terminal Auswahl (Dynamisch) -->
+                                <div class="space-y-2 md:col-span-2">
+                                    <label class="text-sm font-semibold text-gray-700 ml-1">3. Container Terminal</label>
+                                    <div class="relative">
+                                        <i class="fas fa-anchor absolute left-4 top-3.5 text-ocean"></i>
+                                        <select id="terminal-select" class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-ocean focus:ring-2 focus:ring-blue-100 outline-none transition bg-white cursor-pointer">
+                                            <!-- Wird per JS befüllt -->
+                                        </select>
+                                        <i class="fas fa-chevron-down absolute right-4 top-4 text-gray-400 text-xs pointer-events-none"></i>
+                                    </div>
+                                </div>
+
+                                <!-- Container Typ -->
+                                <div class="space-y-2 md:col-span-2">
+                                    <label class="text-sm font-semibold text-gray-700 ml-1">4. Container Art</label>
+                                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                        <label class="cursor-pointer text-sm select-none">
+                                            <input type="radio" name="cont_type" class="peer sr-only">
+                                            <span class="block p-2 text-center border border-gray-300 rounded-lg peer-checked:bg-ocean peer-checked:text-white peer-checked:border-ocean hover:bg-white transition bg-gray-50">20' Standard</span>
+                                        </label>
+                                        <label class="cursor-pointer text-sm select-none">
+                                            <input type="radio" name="cont_type" class="peer sr-only">
+                                            <span class="block p-2 text-center border border-gray-300 rounded-lg peer-checked:bg-ocean peer-checked:text-white peer-checked:border-ocean hover:bg-white transition bg-gray-50">40' Standard</span>
+                                        </label>
+                                        <label class="cursor-pointer text-sm select-none">
+                                            <input type="radio" name="cont_type" class="peer sr-only" checked>
+                                            <span class="block p-2 text-center border border-gray-300 rounded-lg peer-checked:bg-ocean peer-checked:text-white peer-checked:border-ocean hover:bg-white transition bg-gray-50">40' HC</span>
+                                        </label>
+                                        <label class="cursor-pointer text-sm select-none">
+                                            <input type="radio" name="cont_type" class="peer sr-only">
+                                            <span class="block p-2 text-center border border-gray-300 rounded-lg peer-checked:bg-ocean peer-checked:text-white peer-checked:border-ocean hover:bg-white transition bg-gray-50">45' HC</span>
+                                        </label>
+                                        <label class="cursor-pointer text-sm select-none">
+                                            <input type="radio" name="cont_type" class="peer sr-only">
+                                            <span class="block p-2 text-center border border-gray-300 rounded-lg peer-checked:bg-ocean peer-checked:text-white peer-checked:border-ocean hover:bg-white transition bg-gray-50">Open Top</span>
+                                        </label>
+                                        <label class="cursor-pointer text-sm select-none">
+                                            <input type="radio" name="cont_type" class="peer sr-only">
+                                            <span class="block p-2 text-center border border-gray-300 rounded-lg peer-checked:bg-ocean peer-checked:text-white peer-checked:border-ocean hover:bg-white transition bg-gray-50">Reefer</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Standard Text Felder -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-gray-700 ml-1">Abholort / Ladeadresse</label>
+                            <input type="text" class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-ocean focus:ring-2 focus:ring-blue-100 outline-none transition" placeholder="PLZ, Stadt oder Adresse">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-gray-700 ml-1">Zustellort / Entladeadresse</label>
+                            <input type="text" class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-ocean focus:ring-2 focus:ring-blue-100 outline-none transition" placeholder="PLZ, Stadt oder Adresse">
+                        </div>
+                    </div>
+
+                    <!-- KI Analyse & Ladungsdetails -->
+                    <div class="space-y-2">
+                        <label class="text-sm font-semibold text-gray-700 ml-1">Ladungsdetails (Optional)</label>
+                        <textarea id="cargo_details" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-ocean focus:ring-2 focus:ring-blue-100 outline-none transition" rows="2" placeholder="z.B. Warengewicht, ADR-Klasse, Temperaturvorgaben"></textarea>
+                    </div>
+                    <div id="analysis-container" class="border border-gray-200 p-4 rounded-xl bg-gray-50 hidden">
+                        <h4 class="font-bold text-deep mb-2 flex items-center gap-2"><i class="fas fa-robot text-ocean"></i> KI-Analyse Empfehlungen</h4>
+                        <div id="analysis-result" class="text-sm text-neutral"></div>
+                        <div id="analysis-loading" class="text-sm text-ocean hidden mt-2"><i class="fas fa-spinner fa-spin"></i> Analysiere...</div>
+                    </div>
+                    <button type="button" onclick="analyzeCargo()" class="w-full bg-electric/10 hover:bg-electric/20 text-electric font-bold py-2 rounded-xl transition transform text-sm flex items-center justify-center gap-2 mb-4">
+                        <i class="fas fa-lightbulb"></i> Ladungsdetails prüfen (KI)
+                    </button>
+
+                    <!-- Kontaktdaten -->
+                    <div class="grid md:grid-cols-2 gap-6 pt-4 border-t border-gray-100">
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-gray-700 ml-1">Firma / Name</label>
+                            <input type="text" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-ocean outline-none" placeholder="Ihre Firma">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-semibold text-gray-700 ml-1">E-Mail</label>
+                            <input type="email" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-ocean outline-none" placeholder="ihre@email.de">
+                        </div>
+                    </div>
+
+                    <button type="button" class="w-full bg-cta hover:bg-red-600 text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5 text-lg">
+                        Kostenloses Angebot anfordern
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-deep text-white pt-16 pb-0">
+        <div class="container mx-auto px-6 grid md:grid-cols-4 gap-12 mb-12">
+            <div class="col-span-1 md:col-span-2">
+                <a href="index.html" class="flex items-center gap-2 mb-4 group">
+                    <div class="truck-logo-container truck-drive"><i class="fas fa-truck truck-body text-ocean"></i><div class="truck-wheel wheel-back bg-deep"><i class="fas fa-certificate text-[6px] text-gray-400"></i></div><div class="truck-wheel wheel-front bg-deep"><i class="fas fa-certificate text-[6px] text-gray-400"></i></div></div>
+                    <div class="flex flex-col"><div class="flex items-center gap-2"><span class="text-xl font-bold tracking-tight text-white leading-none">KONSEK <span class="text-ocean">LOGISTIK</span></span><span class="bg-gold/20 text-gold text-[10px] font-bold px-1.5 py-0.5 rounded border border-gold/30">SEIT 2004</span></div><span class="text-[10px] uppercase tracking-widest text-gray-400 font-semibold">Die Transporthelden</span></div>
+                </a>
+                <p class="text-gray-400 max-w-sm text-sm leading-relaxed">Ihr zuverlässiger Partner für komplexe Logistiklösungen. Wir verbinden Märkte, Menschen und Möglichkeiten mit über 20 Jahren Erfahrung.</p>
+            </div>
+            <div><h4 class="font-bold text-white mb-4">Unternehmen</h4><ul class="space-y-2 text-sm text-gray-400"><li><a href="transport.html" class="hover:text-ocean transition">Transport</a></li><li><a href="lagerung.html" class="hover:text-ocean transition">Lagerung</a></li><li><a href="karriere.html" class="hover:text-ocean transition">Karriere</a></li></ul></div>
+            <div><h4 class="font-bold text-white mb-4">Rechtliches</h4><ul class="space-y-2 text-sm text-gray-400"><li><a href="impressum.html" class="hover:text-ocean transition">Impressum</a></li><li><a href="kontakt.html" class="hover:text-ocean transition">Kontakt</a></li></ul></div>
+        </div>
+        <div class="border-t border-white/10 bg-midnight"><div class="container mx-auto px-6 py-6 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500"><p>&copy; 2025 Konsek Logistik GmbH. Alle Rechte vorbehalten.</p><div class="flex gap-4 mt-2 md:mt-0"><a href="#" class="hover:text-white transition"><i class="fab fa-linkedin"></i></a></div></div><div class="h-1.5 w-full bg-gold"></div></div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({duration: 800, once: true});
+        function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+        
+        // TERMINAL LISTEN - SEPARAT FÜR SEE UND BAHN
+        const terminalLists = {
+            see: [
+                { text: "HHLA CTA (Altenwerder)", value: "CTA" },
+                { text: "HHLA CTB (Burchardkai)", value: "CTB" },
+                { text: "HHLA CTT (Tollerort)", value: "CTT" },
+                { text: "Eurogate Hamburg (CTH)", value: "CTH" },
+                { text: "Eurogate Bremerhaven", value: "BHV" },
+                { text: "NTB Bremerhaven", value: "NTB" }
+            ],
+            bahn: [
+                { text: "DUSS Terminal Hamburg-Billwerder", value: "DUSS_HH" },
+                { text: "KTL Ludwigshafen", value: "KTL_LUD" },
+                { text: "Eurohub", value: "EUROHUB" },
+                { text: "Terminal München-Riem", value: "MUC_RIEM" }
+            ]
+        };
+
+        // SCHALTET FELDER UND ANIMATIONEN
+        function toggleFormFields() {
+            const typeRadios = document.getElementsByName('type');
+            let selectedValue;
+            for (const radio of typeRadios) { if (radio.checked) { selectedValue = radio.value; break; } }
+            
+            const containerFields = document.getElementById('container-fields');
+            if (selectedValue === 'container') {
+                containerFields.classList.remove('hidden');
+                setTimeout(() => { containerFields.classList.add('slide-down-active'); }, 10); // Trigger animation
+                updateTerminalDropdowns();
+            } else {
+                containerFields.classList.remove('slide-down-active');
+                setTimeout(() => { containerFields.classList.add('hidden'); }, 300);
+            }
+        }
+
+        // AKTUALISIERT DAS TERMINAL-DROPDOWN BASIEREND AUF VERKEHRSTRÄGER
+        function updateTerminalDropdowns() {
+            const mediumSelect = document.getElementById('transport-medium');
+            const terminalSelect = document.getElementById('terminal-select');
+            const selectedMedium = mediumSelect.value;
+            
+            terminalSelect.innerHTML = '<option value="" disabled selected>Bitte Terminal wählen...</option>';
+            
+            const terminals = terminalLists[selectedMedium] || [];
+            terminals.forEach(term => {
+                const opt = document.createElement('option');
+                opt.value = term.value;
+                opt.textContent = term.text;
+                terminalSelect.appendChild(opt);
+            });
+        }
+
+        // Initial
+        window.onload = () => { toggleFormFields(); };
+
+        const apiKey = ""; 
+        async function askAI() { /* KI Logik */ }
+        async function analyzeCargo() { /* KI Logik */ }
+    </script>
+</body>
+</html>

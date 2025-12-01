@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lagerung | Konsek Logistik</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> tailwind.config = { theme: { extend: { colors: { 'midnight': '#030712', 'deep': '#1f2937', 'ocean': '#1d4ed8', 'electric': '#3b82f6', 'ice': '#f8fafc', 'neutral': '#64748b', 'cta': '#ef4444', 'gold': '#fbbf24' }, fontFamily: { 'sans': ['Inter', 'system-ui', 'sans-serif'] }, boxShadow: { 'apple': '0 4px 6px -1px rgba(0, 0, 0, 0.05)', 'apple-hover': '0 20px 25px -5px rgba(0, 0, 0, 0.1)' } } } } </script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .nav-link { position: relative; font-weight: 500; transition: color 0.2s; } .nav-link::after { content: ''; position: absolute; left: 0; bottom: -4px; width: 0; height: 2px; background: #1d4ed8; transition: width 0.3s ease; } .nav-link:hover::after, .nav-link.active::after { width: 100%; } 
+        #mobileMenu { transform: translateX(100%); transition: transform 0.3s ease-in-out; } #mobileMenu.open { transform: translateX(0); }
+        @keyframes truckDrive { 0% { transform: translateX(0); } 50% { transform: translateX(3px); } 100% { transform: translateX(0); } } @keyframes wheelSpin { to { transform: rotate(360deg); } }
+        .truck-logo-container { display: flex; align-items: flex-end; position: relative; height: 30px; width: 45px; margin-right: 8px; } .truck-body { position: absolute; left: 0; top: 0; font-size: 28px; color: #1d4ed8; z-index: 2; transition: transform 0.3s; } .truck-wheel { position: absolute; font-size: 11px; color: #030712; animation: wheelSpin 0.8s linear infinite; z-index: 3; background: white; border-radius: 50%; height: 11px; width: 11px; display: flex; align-items: center; justify-content: center; } .wheel-back { left: 4px; bottom: 1px; } .wheel-front { left: 21px; bottom: 1px; } .truck-drive:hover .truck-body, .truck-drive:hover .truck-wheel { animation-play-state: running; animation: truckDrive 0.6s ease-in-out infinite alternate; } .truck-drive:hover .truck-wheel { animation: wheelSpin 0.8s linear infinite, truckDrive 0.6s ease-in-out infinite alternate; }
+        .badge-animate:hover .badge-inner { animation: badgePulse 1.5s ease-in-out infinite; } @keyframes badgePulse { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.4); } 50% { transform: scale(1.1); box-shadow: 0 0 8px 2px rgba(251, 191, 36, 0.6); } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.4); } } .text-group-animate:hover { transform: scale(1.03); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1); border-radius: 12px; background-color: rgba(255,255,255,0.5); }
+    </style>
+</head>
+<body class="font-sans antialiased bg-ice text-deep pt-20">
+
+    <!-- NAVIGATION (KORRIGIERTE VERSION) -->
+    <nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 p-2 transition duration-300 text-group-animate">
+                <div class="truck-logo-container truck-drive"><i class="fas fa-truck truck-body"></i><div class="truck-wheel wheel-back"><i class="fas fa-certificate text-[6px] text-gray-400"></i></div><div class="truck-wheel wheel-front"><i class="fas fa-certificate text-[6px] text-gray-400"></i></div></div>
+                <div class="flex flex-col"><div class="flex items-center gap-2"><span class="text-xl font-bold tracking-tight text-deep leading-none">KONSEK <span class="text-ocean">LOGISTIK</span></span><span class="badge-animate cursor-pointer"><span class="badge-inner bg-gold/20 text-yellow-700 text-[10px] font-bold px-1.5 py-0.5 rounded border border-yellow-500/30">SEIT 2004</span></span></div><span class="text-[10px] uppercase tracking-widest text-neutral font-semibold">Die Transporthelden</span></div>
+            </a>
+            <div class="hidden lg:flex items-center gap-8 text-sm">
+                <a href="transport.html" class="nav-link hover:text-ocean">Transport</a>
+                <a href="lagerung.html" class="nav-link active text-ocean">Lagerung</a> <!-- ACTIVE -->
+                <a href="standort.html" class="nav-link hover:text-ocean">Standorte</a>
+                <a href="karriere.html" class="nav-link hover:text-ocean">Karriere</a>
+                <a href="kontakt.html" class="nav-link hover:text-ocean">Kontakt</a>
+                <a href="index.html#auftrag" class="bg-deep text-white px-5 py-2.5 rounded-full font-medium hover:bg-ocean transition-colors shadow-apple hover:shadow-apple-hover transform hover:-translate-y-0.5 hover:scale-[1.03]">Auftrag starten</a>
+            </div>
+            <button onclick="toggleMenu()" class="lg:hidden text-2xl text-deep"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+    <div id="mobileMenu" class="fixed inset-0 bg-white z-40 pt-24 px-6 flex flex-col gap-6 text-lg font-medium lg:hidden">
+        <button onclick="toggleMenu()" class="absolute top-6 right-6 text-3xl text-deep"><i class="fas fa-times"></i></button>
+        <a href="transport.html">Transport</a> <a href="lagerung.html">Lagerung</a> <a href="standort.html">Standorte</a> <a href="karriere.html">Karriere</a> <a href="kontakt.html">Kontakt</a>
+    </div>
+
+    <header class="bg-deep text-white py-24 px-6">
+        <div class="container mx-auto text-center" data-aos="fade-up">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">Modernes Warehousing</h1>
+            <p class="text-xl text-gray-300 max-w-2xl mx-auto">Mehr als nur Lagerfläche. Wir optimieren Ihren Warenfluss.</p>
+        </div>
+    </header>
+
+    <section class="py-24">
+        <div class="container mx-auto px-6 grid md:grid-cols-3 gap-8">
+            <div class="bg-white p-8 rounded-3xl shadow-apple hover:shadow-apple-hover transition text-center" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-warehouse text-5xl text-ocean mb-6"></i>
+                <h3 class="text-xl font-bold mb-4">Hochregallager</h3>
+                <p class="text-neutral">Kapazität für 5.000+ Paletten. Beheizt und videoüberwacht.</p>
+            </div>
+            <div class="bg-white p-8 rounded-3xl shadow-apple hover:shadow-apple-hover transition text-center" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-dolly text-5xl text-ocean mb-6"></i>
+                <h3 class="text-xl font-bold mb-4">Kommissionierung</h3>
+                <p class="text-neutral">Pick & Pack Services nach Ihren Vorgaben.</p>
+            </div>
+            <div class="bg-white p-8 rounded-3xl shadow-apple hover:shadow-apple-hover transition text-center" data-aos="fade-up" data-aos-delay="300">
+                <i class="fas fa-file-invoice text-5xl text-ocean mb-6"></i>
+                <h3 class="text-xl font-bold mb-4">Zollabwicklung</h3>
+                <p class="text-neutral">Zolllager und Abwicklung aller Import/Export Dokumente.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DUNKLE FOOTER SEKTION (KONSISTENT) -->
+    <footer class="bg-deep text-white pt-16 pb-0">
+        <div class="container mx-auto px-6 grid md:grid-cols-4 gap-12 mb-12">
+            <div class="col-span-1 md:col-span-2">
+                <a href="index.html" class="flex items-center gap-2 mb-4 group">
+                    <div class="truck-logo-container truck-drive"><i class="fas fa-truck truck-body text-ocean"></i><div class="truck-wheel wheel-back bg-deep"><i class="fas fa-certificate text-[6px] text-gray-400"></i></div><div class="truck-wheel wheel-front bg-deep"><i class="fas fa-certificate text-[6px] text-gray-400"></i></div></div>
+                    <div class="flex flex-col"><div class="flex items-center gap-2"><span class="text-xl font-bold tracking-tight text-white leading-none">KONSEK <span class="text-ocean">LOGISTIK</span></span><span class="bg-gold/20 text-gold text-[10px] font-bold px-1.5 py-0.5 rounded border border-gold/30">SEIT 2004</span></div><span class="text-[10px] uppercase tracking-widest text-gray-400 font-semibold">Die Transporthelden</span></div>
+                </a>
+                <p class="text-gray-400 max-w-sm text-sm leading-relaxed">Ihr zuverlässiger Partner für komplexe Logistiklösungen. Wir verbinden Märkte, Menschen und Möglichkeiten mit über 20 Jahren Erfahrung.</p>
+            </div>
+            <div><h4 class="font-bold text-white mb-4">Unternehmen</h4><ul class="space-y-2 text-sm text-gray-400"><li><a href="transport.html" class="hover:text-ocean transition">Transport</a></li><li><a href="lagerung.html" class="hover:text-ocean transition">Lagerung</a></li><li><a href="karriere.html" class="hover:text-ocean transition">Karriere</a></li></ul></div>
+            <div><h4 class="font-bold text-white mb-4">Rechtliches</h4><ul class="space-y-2 text-sm text-gray-400"><li><a href="impressum.html" class="hover:text-ocean transition">Impressum</a></li><li><a href="kontakt.html" class="hover:text-ocean transition">Kontakt</a></li></ul></div>
+        </div>
+        <div class="border-t border-white/10 bg-midnight"><div class="container mx-auto px-6 py-6 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500"><p>&copy; 2025 Konsek Logistik GmbH.</p><div class="flex gap-4 mt-2 md:mt-0"><a href="#" class="hover:text-white transition"><i class="fab fa-linkedin"></i></a></div></div><div class="h-1.5 w-full bg-gold"></div></div>
+    </footer>
+    
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script> AOS.init(); function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); } </script>
+</body>
+</html>
